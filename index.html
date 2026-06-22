@@ -1,0 +1,2962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MLOps Masterclass Part 1</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#4f46e5;
+--secondary:#7c3aed;
+--dark:#0f172a;
+--light:#f8fafc;
+--success:#22c55e;
+--danger:#ef4444;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f8fafc;
+color:#1e293b;
+overflow-x:hidden;
+}
+
+.hero{
+background:linear-gradient(135deg,#4f46e5,#7c3aed);
+padding:120px 20px;
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:4rem;
+font-weight:800;
+}
+
+.hero p{
+font-size:1.3rem;
+max-width:900px;
+margin:auto;
+}
+
+.section-title{
+font-size:2.5rem;
+font-weight:800;
+margin-bottom:25px;
+color:#0f172a;
+}
+
+.card-custom{
+border:none;
+border-radius:20px;
+padding:30px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+transition:.4s;
+height:100%;
+}
+
+.card-custom:hover{
+transform:translateY(-8px);
+}
+
+.highlight{
+background:linear-gradient(90deg,#4f46e5,#7c3aed);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+font-weight:700;
+}
+
+.info-box{
+background:white;
+padding:30px;
+border-left:6px solid #4f46e5;
+border-radius:15px;
+box-shadow:0 8px 20px rgba(0,0,0,.06);
+margin-top:25px;
+}
+
+.timeline{
+position:relative;
+}
+
+.timeline::before{
+content:'';
+position:absolute;
+left:50%;
+top:0;
+width:4px;
+height:100%;
+background:#4f46e5;
+}
+
+.timeline-item{
+background:white;
+padding:25px;
+border-radius:15px;
+margin:30px 0;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.architecture-box{
+background:#0f172a;
+color:white;
+padding:40px;
+border-radius:20px;
+font-family:monospace;
+font-size:20px;
+text-align:center;
+line-height:2;
+}
+
+.footer{
+background:#0f172a;
+color:white;
+padding:40px;
+text-align:center;
+margin-top:80px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container">
+
+<h1>MLOps Masterclass</h1>
+
+<h3>Part 1 : Introduction to MLOps</h3>
+
+<p class="mt-4">
+
+Learn why Machine Learning models fail in production and how MLOps solves these challenges using automation, monitoring, deployment pipelines, and continuous improvement.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="container py-5">
+
+<h2 class="section-title">
+
+What is MLOps?
+
+</h2>
+
+<div class="info-box">
+
+<p>
+
+MLOps stands for <span class="highlight">Machine Learning Operations</span>.
+
+</p>
+
+<p>
+
+It is a set of practices that combines:
+
+</p>
+
+<ul>
+
+<li>Machine Learning</li>
+<li>Data Engineering</li>
+<li>Software Engineering</li>
+<li>DevOps</li>
+<li>Automation</li>
+
+</ul>
+
+<p>
+
+The goal of MLOps is to take a Machine Learning model from a data scientist's laptop and successfully run it in the real world where thousands or even millions of users can use it.
+
+</p>
+
+<p>
+
+Many beginners think Machine Learning ends when a model achieves 95% accuracy.
+
+In reality, that is only the beginning.
+
+The hardest part starts after the model is deployed.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- WHY MLOPS -->
+
+<section class="container py-5">
+
+<h2 class="section-title">
+
+Why Was MLOps Created?
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+
+<div class="card-custom">
+
+<h4>Before MLOps</h4>
+
+<p>
+
+Data scientists trained models manually.
+
+Models were stored in local systems.
+
+Deployment required developers.
+
+Monitoring was almost impossible.
+
+Version tracking was difficult.
+
+Retraining was manual.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="card-custom">
+
+<h4>After MLOps</h4>
+
+<p>
+
+Entire workflows become automated.
+
+Data is tracked.
+
+Models are versioned.
+
+Deployment becomes repeatable.
+
+Monitoring becomes continuous.
+
+Retraining can happen automatically.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- REAL WORLD STORY -->
+
+<section class="container py-5">
+
+<h2 class="section-title">
+
+Real World Story
+
+</h2>
+
+<div class="info-box">
+
+<h4>Imagine You Build a House Price Prediction Model</h4>
+
+<p>
+
+You collected house data from Bengaluru during 2024.
+
+You trained a model.
+
+The model achieved 96% accuracy.
+
+Everyone was happy.
+
+The model was deployed.
+
+</p>
+
+<p>
+
+Six months later property prices increased significantly.
+
+New apartment projects entered the market.
+
+Interest rates changed.
+
+Buyer behavior changed.
+
+</p>
+
+<p>
+
+The model still thinks houses cost what they cost six months ago.
+
+Predictions become wrong.
+
+Accuracy drops.
+
+Business loses trust.
+
+Customers complain.
+
+</p>
+
+<p>
+
+This is exactly where MLOps becomes important.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- ML VS MLOPS -->
+
+<section class="container py-5">
+
+<h2 class="section-title">
+
+Traditional ML vs MLOps
+
+</h2>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Traditional ML</th>
+<th>MLOps</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>Train Once</td>
+<td>Continuous Training</td>
+</tr>
+
+<tr>
+<td>Manual Deployment</td>
+<td>Automated Deployment</td>
+</tr>
+
+<tr>
+<td>No Monitoring</td>
+<td>Continuous Monitoring</td>
+</tr>
+
+<tr>
+<td>Local Storage</td>
+<td>Version Controlled</td>
+</tr>
+
+<tr>
+<td>Notebook Focused</td>
+<td>Production Focused</td>
+</tr>
+
+<tr>
+<td>Reactive</td>
+<td>Proactive</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- WHY MODELS FAIL -->
+
+<section class="container py-5">
+
+<h2 class="section-title">
+
+Why Machine Learning Models Fail
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h4>Data Drift</h4>
+
+<p>
+
+Input data changes over time.
+
+The model receives data it has never seen before.
+
+Predictions become less reliable.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h4>Concept Drift</h4>
+
+<p>
+
+The relationship between input and output changes.
+
+Past patterns stop working.
+
+New behaviors emerge.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h4>System Changes</h4>
+
+<p>
+
+Business rules change.
+
+User behavior changes.
+
+Market trends change.
+
+The model becomes outdated.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DATA DRIFT -->
+
+<section class="container py-5">
+
+<h2 class="section-title">
+
+Understanding Data Drift
+
+</h2>
+
+<div class="info-box">
+
+<p>
+
+Data Drift occurs when the data entering the model today is different from the data used during training.
+
+</p>
+
+<h5>Example 1: E-Commerce</h5>
+
+<p>
+
+An online shopping company trained its recommendation system using customer behavior from 2023.
+
+In 2026 customers started purchasing completely different products.
+
+The model still recommends old products.
+
+Sales drop.
+
+</p>
+
+<h5>Example 2: Fraud Detection</h5>
+
+<p>
+
+Fraudsters constantly change techniques.
+
+A fraud detection model trained last year may miss new fraud patterns.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- CONCEPT DRIFT -->
+
+<section class="container py-5">
+
+<h2 class="section-title">
+
+Understanding Concept Drift
+
+</h2>
+
+<div class="info-box">
+
+<p>
+
+Concept Drift happens when the relationship between input and output changes.
+
+</p>
+
+<h5>Example : Food Delivery</h5>
+
+<p>
+
+Before heavy rains:
+
+Customers order normally.
+
+During rainy season:
+
+Delivery times increase.
+
+Customer ratings behave differently.
+
+Old patterns stop working.
+
+</p>
+
+<p>
+
+The model needs retraining with fresh data.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- INDUSTRY EXAMPLES -->
+
+<section class="container py-5">
+
+<h2 class="section-title">
+
+Real Industry Examples
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h4>Netflix</h4>
+
+<p>
+
+Millions of users watch content every day.
+
+Recommendations must constantly update.
+
+MLOps helps retrain recommendation systems regularly.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h4>Amazon</h4>
+
+<p>
+
+Product recommendations, pricing systems and demand forecasting models are continuously monitored.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h4>Uber</h4>
+
+<p>
+
+Traffic patterns change every minute.
+
+Prediction models require continuous updates.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section class="container py-5">
+
+<h2 class="section-title">
+
+High Level MLOps Architecture
+
+</h2>
+
+<div class="architecture-box">
+
+Data Sources
+
+↓<br>
+
+Data Validation
+
+↓<br>
+
+Feature Engineering
+
+↓<br>
+
+Model Training
+
+↓<br>
+
+Model Evaluation
+
+↓<br>
+
+Model Registry
+
+↓<br>
+
+Deployment
+
+↓<br>
+
+Monitoring
+
+↓<br>
+
+Retraining
+
+</div>
+
+</section>
+
+<!-- END -->
+
+<section class="container py-5">
+
+<div class="info-box">
+
+<h2>
+
+What You Learned in Part 1
+
+</h2>
+
+<ul>
+
+<li>What is MLOps</li>
+<li>Why MLOps is Needed</li>
+<li>Real World Problems</li>
+<li>Data Drift</li>
+<li>Concept Drift</li>
+<li>Industry Examples</li>
+<li>Architecture Overview</li>
+
+</ul>
+
+<p>
+
+In Part 2, we will dive deep into the complete MLOps Lifecycle including Data Versioning, Experiment Tracking, Model Registry, CI/CD/CT Pipelines and Production Deployment.
+
+</p>
+
+</div>
+
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>MLOps Masterclass Part 2</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#2563eb;
+--secondary:#7c3aed;
+--dark:#0f172a;
+--light:#f8fafc;
+--success:#10b981;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f8fafc;
+overflow-x:hidden;
+}
+
+.hero{
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+padding:120px 20px;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:4rem;
+font-weight:800;
+}
+
+.section-title{
+font-size:2.5rem;
+font-weight:800;
+margin-bottom:25px;
+color:#0f172a;
+}
+
+.card-custom{
+background:white;
+border:none;
+border-radius:20px;
+padding:30px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+height:100%;
+transition:.4s;
+}
+
+.card-custom:hover{
+transform:translateY(-8px);
+}
+
+.info-box{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+margin-top:25px;
+}
+
+.lifecycle-step{
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+color:white;
+padding:25px;
+border-radius:20px;
+font-weight:600;
+text-align:center;
+margin-bottom:20px;
+}
+
+.highlight{
+color:#2563eb;
+font-weight:700;
+}
+
+.pipeline{
+background:#0f172a;
+color:white;
+padding:40px;
+border-radius:20px;
+font-family:monospace;
+font-size:20px;
+line-height:2;
+text-align:center;
+}
+
+.footer{
+background:#0f172a;
+color:white;
+padding:40px;
+text-align:center;
+margin-top:80px;
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+<h1>MLOps Masterclass</h1>
+
+<h3>Part 2 : Complete MLOps Lifecycle</h3>
+
+<p class="mt-4">
+
+Learn how real companies manage datasets, experiments, models and deployments at scale.
+
+</p>
+
+</section>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+Why Training a Model is Only 10% of the Work
+
+</h2>
+
+<div class="info-box">
+
+<p>
+
+Most beginners believe Machine Learning is all about selecting algorithms like Linear Regression, Random Forest, XGBoost or Neural Networks.
+
+After achieving a good accuracy score they think the project is complete.
+
+In reality, real-world Machine Learning projects spend much more time managing data, tracking experiments, deploying models, monitoring performance and retraining models.
+
+</p>
+
+<p>
+
+A Data Scientist may spend weeks cleaning data.
+
+An ML Engineer may spend months building pipelines.
+
+Large companies may spend millions of dollars maintaining production ML systems.
+
+</p>
+
+<p>
+
+The actual model training phase is often only a small part of the entire Machine Learning lifecycle.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+The Complete MLOps Lifecycle
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="lifecycle-step">1. Data Collection</div>
+</div>
+
+<div class="col-md-4">
+<div class="lifecycle-step">2. Data Validation</div>
+</div>
+
+<div class="col-md-4">
+<div class="lifecycle-step">3. Data Versioning</div>
+</div>
+
+<div class="col-md-4">
+<div class="lifecycle-step">4. Feature Engineering</div>
+</div>
+
+<div class="col-md-4">
+<div class="lifecycle-step">5. Model Training</div>
+</div>
+
+<div class="col-md-4">
+<div class="lifecycle-step">6. Experiment Tracking</div>
+</div>
+
+<div class="col-md-4">
+<div class="lifecycle-step">7. Model Validation</div>
+</div>
+
+<div class="col-md-4">
+<div class="lifecycle-step">8. Model Registry</div>
+</div>
+
+<div class="col-md-4">
+<div class="lifecycle-step">9. Deployment</div>
+</div>
+
+<div class="col-md-6">
+<div class="lifecycle-step">10. Monitoring</div>
+</div>
+
+<div class="col-md-6">
+<div class="lifecycle-step">11. Retraining</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+Data Versioning
+
+</h2>
+
+<div class="info-box">
+
+<p>
+
+Imagine your team trained a customer churn prediction model using customer data collected in January.
+
+After two months, new customer records arrive.
+
+Some old records are removed.
+
+Some columns are modified.
+
+</p>
+
+<p>
+
+Now a question appears:
+
+<b>Which exact dataset was used to train the model currently running in production?</b>
+
+</p>
+
+<p>
+
+Without versioning nobody knows.
+
+This creates confusion and makes debugging nearly impossible.
+
+</p>
+
+<p>
+
+Data Versioning works like GitHub for datasets.
+
+Every dataset gets a unique version.
+
+Teams can track:
+
+</p>
+
+<ul>
+
+<li>Which rows changed</li>
+<li>Which columns changed</li>
+<li>When data changed</li>
+<li>Who changed the data</li>
+<li>Which model used that dataset</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+Real World Example of Data Versioning
+
+</h2>
+
+<div class="info-box">
+
+<p>
+
+Suppose Netflix trains a recommendation system.
+
+Dataset Version 1:
+
+Contains viewing history until January.
+
+Dataset Version 2:
+
+Contains viewing history until March.
+
+Dataset Version 3:
+
+Contains viewing history until June.
+
+</p>
+
+<p>
+
+If recommendation quality suddenly drops, engineers can compare models trained on different data versions and identify the cause.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+Experiment Tracking
+
+</h2>
+
+<div class="info-box">
+
+<p>
+
+Machine Learning is highly experimental.
+
+A Data Scientist rarely trains only one model.
+
+Instead they may train hundreds of models.
+
+</p>
+
+<p>
+
+Example:
+
+Model 1 → Accuracy 88%
+
+Model 2 → Accuracy 91%
+
+Model 3 → Accuracy 93%
+
+Model 4 → Accuracy 95%
+
+</p>
+
+<p>
+
+After several days nobody remembers:
+
+</p>
+
+<ul>
+
+<li>Which dataset was used?</li>
+<li>Which hyperparameters were used?</li>
+<li>Which feature engineering technique worked?</li>
+<li>Which model produced the best result?</li>
+
+</ul>
+
+<p>
+
+Experiment Tracking automatically records everything.
+
+Think of it as a digital laboratory notebook.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+What Gets Tracked?
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h4>Dataset Version</h4>
+
+<p>
+
+Which data was used for training.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h4>Model Type</h4>
+
+<p>
+
+Random Forest, XGBoost, CNN etc.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h4>Performance</h4>
+
+<p>
+
+Accuracy, Precision, Recall, F1 Score.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+Model Versioning
+
+</h2>
+
+<div class="info-box">
+
+<p>
+
+Software developers version software releases.
+
+Similarly Machine Learning teams version models.
+
+</p>
+
+<p>
+
+Example:
+
+</p>
+
+<ul>
+
+<li>Fraud Detector v1</li>
+<li>Fraud Detector v2</li>
+<li>Fraud Detector v3</li>
+<li>Fraud Detector v4</li>
+</ul>
+
+<p>
+
+If a new model performs poorly, engineers can instantly roll back to a previous version.
+
+</p>
+
+<p>
+
+This protects businesses from production failures.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+What is a Model Registry?
+
+</h2>
+
+<div class="info-box">
+
+<p>
+
+A Model Registry is a centralized repository where all approved machine learning models are stored.
+
+</p>
+
+<p>
+
+Think of it like a library.
+
+Every model has:
+
+</p>
+
+<ul>
+
+<li>Version Number</li>
+<li>Training Dataset</li>
+<li>Performance Metrics</li>
+<li>Approval Status</li>
+<li>Deployment Status</li>
+
+</ul>
+
+<p>
+
+Instead of storing models on personal laptops, organizations store them in a registry for easy access and governance.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+CI, CD and CT Explained
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h3>CI</h3>
+
+<h5>Continuous Integration</h5>
+
+<p>
+
+Automatically test code whenever developers make changes.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h3>CD</h3>
+
+<h5>Continuous Delivery</h5>
+
+<p>
+
+Automatically deploy validated models.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card-custom">
+
+<h3>CT</h3>
+
+<h5>Continuous Training</h5>
+
+<p>
+
+Automatically retrain models when new data arrives.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+Real World Production Pipeline
+
+</h2>
+
+<div class="pipeline">
+
+Customer Data
+
+↓<br>
+
+Data Validation
+
+↓<br>
+
+Data Versioning
+
+↓<br>
+
+Feature Engineering
+
+↓<br>
+
+Model Training
+
+↓<br>
+
+Experiment Tracking
+
+↓<br>
+
+Model Registry
+
+↓<br>
+
+Testing
+
+↓<br>
+
+Deployment
+
+↓<br>
+
+Monitoring
+
+↓<br>
+
+Retraining
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+Example: Credit Card Fraud Detection
+
+</h2>
+
+<div class="info-box">
+
+<p>
+
+A bank receives millions of transactions every day.
+
+Fraud patterns continuously evolve.
+
+The fraud detection system cannot remain static.
+
+</p>
+
+<p>
+
+The MLOps pipeline continuously:
+
+</p>
+
+<ul>
+
+<li>Collects transaction data</li>
+<li>Validates incoming data</li>
+<li>Retrains fraud detection models</li>
+<li>Tracks experiments</li>
+<li>Deploys better models</li>
+<li>Monitors prediction quality</li>
+
+</ul>
+
+<p>
+
+This allows the bank to adapt quickly to new fraud techniques.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="container py-5">
+
+<h2 class="section-title">
+
+Common Beginner Mistakes
+
+</h2>
+
+<div class="info-box">
+
+<ul>
+
+<li>Only focusing on model accuracy</li>
+<li>Ignoring dataset versions</li>
+<li>Not tracking experiments</li>
+<li>Not saving model versions</li>
+<li>Deploying manually</li>
+<li>Ignoring monitoring</li>
+<li>Never retraining models</li>
+
+</ul>
+
+<p>
+
+Remember:
+
+A model with 98% accuracy that cannot be maintained is less valuable than a model with 94% accuracy that can be reliably deployed and monitored.
+
+</p>
+
+</div>
+
+</div>
+<!-- ========================================= -->
+<!-- PART 3 -->
+<!-- DEPLOYMENT & MODEL SERVING -->
+<!-- ========================================= -->
+
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-primary fs-6 px-4 py-2">
+PART 3
+</span>
+
+<h1 class="fw-bold display-4 mt-4">
+Deployment, Model Serving &
+Production Infrastructure
+</h1>
+
+<p class="lead text-muted">
+
+Learn how Machine Learning models move from a Data Scientist's laptop into real-world applications used by millions of users every day.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- WHY DEPLOYMENT -->
+
+<section class="container py-5">
+
+<h2 class="display-5 fw-bold mb-4">
+Why Deployment Matters?
+</h2>
+
+<div class="card shadow-lg border-0 rounded-4">
+
+<div class="card-body p-5">
+
+<p class="fs-5">
+
+Imagine spending three months collecting data, cleaning data, training multiple models, tuning hyperparameters and finally achieving 97% accuracy.
+
+Sounds amazing right?
+
+</p>
+
+<p class="fs-5">
+
+Unfortunately, nobody earns money from a model sitting inside a Jupyter Notebook.
+
+A model becomes valuable only when real users can interact with it.
+
+</p>
+
+<p class="fs-5">
+
+That process of making a model available to users is called
+
+<span class="text-primary fw-bold">
+Deployment.
+</span>
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- REAL WORLD EXAMPLES -->
+
+<section class="container py-5">
+
+<h2 class="display-5 fw-bold mb-5">
+Real World Deployment Examples
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card h-100 shadow border-0">
+
+<div class="card-body">
+
+<h3>Netflix</h3>
+
+<p>
+
+Every movie recommendation shown to users comes from deployed machine learning models running continuously in production.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card h-100 shadow border-0">
+
+<div class="card-body">
+
+<h3>Amazon</h3>
+
+<p>
+
+Product recommendations, demand forecasting and dynamic pricing models are deployed across multiple cloud servers.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card h-100 shadow border-0">
+
+<div class="card-body">
+
+<h3>Uber</h3>
+
+<p>
+
+Ride pricing and arrival time predictions are continuously deployed and updated.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MODEL SERVING -->
+
+<section class="container py-5">
+
+<h2 class="display-5 fw-bold mb-4">
+
+What is Model Serving?
+
+</h2>
+
+<div class="card shadow-lg border-0 rounded-4">
+
+<div class="card-body p-5">
+
+<p class="fs-5">
+
+After deployment, users need a way to interact with the model.
+
+This process is called Model Serving.
+
+</p>
+
+<p class="fs-5">
+
+Model Serving means making predictions available through APIs, web applications, mobile applications or enterprise systems.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- MODEL SERVING FLOW -->
+
+<section class="container py-5">
+
+<h2 class="display-5 fw-bold mb-5">
+
+How Model Serving Works
+
+</h2>
+
+<div class="bg-dark text-white rounded-4 p-5 text-center">
+
+<h3>
+
+User Request
+
+<br>⬇<br>
+
+API Server
+
+<br>⬇<br>
+
+Machine Learning Model
+
+<br>⬇<br>
+
+Prediction Generated
+
+<br>⬇<br>
+
+Response Sent To User
+
+</h3>
+
+</div>
+
+</section>
+
+
+<!-- BATCH VS REAL TIME -->
+
+<section class="container py-5">
+
+<h2 class="display-5 fw-bold mb-5">
+
+Batch Predictions vs Real-Time Predictions
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+
+<div class="card border-success border-3 shadow">
+
+<div class="card-body">
+
+<h3 class="text-success">
+Batch Prediction
+</h3>
+
+<p>
+
+Predictions are generated for thousands or millions of records at scheduled intervals.
+
+</p>
+
+<ul>
+
+<li>Sales Forecasting</li>
+
+<li>Inventory Planning</li>
+
+<li>Monthly Reports</li>
+
+<li>Business Analytics</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="card border-primary border-3 shadow">
+
+<div class="card-body">
+
+<h3 class="text-primary">
+Real-Time Prediction
+</h3>
+
+<p>
+
+Predictions are generated instantly whenever users interact with the system.
+
+</p>
+
+<ul>
+
+<li>Netflix Recommendations</li>
+
+<li>ChatGPT Responses</li>
+
+<li>Fraud Detection</li>
+
+<li>Face Recognition</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DOCKER -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+
+Understanding Docker
+
+</h2>
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<p class="fs-5">
+
+One of the biggest challenges in Machine Learning deployment is environment consistency.
+
+</p>
+
+<p class="fs-5">
+
+A model works perfectly on a Data Scientist's laptop.
+
+But when deployed on a cloud server it suddenly fails.
+
+</p>
+
+<p class="fs-5">
+
+Different Python versions.
+
+Different libraries.
+
+Different dependencies.
+
+Different operating systems.
+
+</p>
+
+<p class="fs-5">
+
+Docker solves this problem.
+
+</p>
+
+<p class="fs-5">
+
+Docker packages the model, dependencies, libraries and runtime into a portable container.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DOCKER EXAMPLE -->
+
+<section class="container py-5">
+
+<h2 class="display-5 fw-bold mb-4">
+
+Real Life Docker Example
+
+</h2>
+
+<div class="alert alert-primary p-4 fs-5">
+
+Imagine packing all your clothes, laptop, books and accessories into a suitcase before traveling.
+
+No matter where you go, everything travels together.
+
+Docker containers work exactly the same way.
+
+The model and everything it needs travel together.
+
+</div>
+
+</section>
+
+
+<!-- KUBERNETES -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+
+What is Kubernetes?
+
+</h2>
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<p class="fs-5">
+
+Now imagine your application becomes popular.
+
+Instead of 100 users, you suddenly have 10 million users.
+
+One server is no longer enough.
+
+</p>
+
+<p class="fs-5">
+
+Kubernetes manages multiple Docker containers automatically.
+
+</p>
+
+<p class="fs-5">
+
+It distributes traffic, restarts failed containers and scales infrastructure when demand increases.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- NETFLIX ARCHITECTURE -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-5">
+
+Netflix Production Architecture
+
+</h2>
+
+<div class="bg-dark text-white p-5 rounded-4 text-center">
+
+<h4>
+
+Millions of Users
+
+<br>⬇<br>
+
+Load Balancer
+
+<br>⬇<br>
+
+Multiple Docker Containers
+
+<br>⬇<br>
+
+Kubernetes Cluster
+
+<br>⬇<br>
+
+Recommendation Models
+
+<br>⬇<br>
+
+Predictions Returned
+
+</h4>
+
+</div>
+
+</section>
+
+
+<!-- MONITORING -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+
+Monitoring Production Models
+
+</h2>
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<p class="fs-5">
+
+Deploying a model is not the final step.
+
+In fact, deployment is where the real work begins.
+
+</p>
+
+<p class="fs-5">
+
+Production systems must continuously monitor:
+
+</p>
+
+<ul class="fs-5">
+
+<li>Prediction Accuracy</li>
+
+<li>Response Time</li>
+
+<li>Server Health</li>
+
+<li>Data Drift</li>
+
+<li>Concept Drift</li>
+
+<li>User Satisfaction</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DATA DRIFT -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+
+Data Drift Monitoring
+
+</h2>
+
+<div class="alert alert-warning p-4">
+
+<h4>
+
+Training Data
+
+</h4>
+
+<p>
+
+House Prices:
+₹30 Lakhs to ₹50 Lakhs
+
+</p>
+
+<hr>
+
+<h4>
+
+Current Market
+
+</h4>
+
+<p>
+
+House Prices:
+₹70 Lakhs to ₹1 Crore
+
+</p>
+
+<hr>
+
+<p>
+
+The model has never seen these new patterns.
+
+Prediction quality drops.
+
+This is Data Drift.
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- CONCEPT DRIFT -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+
+Concept Drift Monitoring
+
+</h2>
+
+<div class="alert alert-danger p-4">
+
+<p class="fs-5">
+
+The relationship between inputs and outputs changes.
+
+Old patterns stop working.
+
+Business behavior changes.
+
+Customer behavior changes.
+
+The model must be retrained.
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- COMPLETE FLOW -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-5">
+
+Complete Production Flow
+
+</h2>
+
+<div class="bg-primary text-white p-5 rounded-4 text-center">
+
+<h3>
+
+Data Collection
+
+<br>⬇<br>
+
+Training
+
+<br>⬇<br>
+
+Validation
+
+<br>⬇<br>
+
+Deployment
+
+<br>⬇<br>
+
+Docker
+
+<br>⬇<br>
+
+Kubernetes
+
+<br>⬇<br>
+
+Serving Predictions
+
+<br>⬇<br>
+
+Monitoring
+
+<br>⬇<br>
+
+Data Drift Detection
+
+<br>⬇<br>
+
+Retraining
+
+<br>⬇<br>
+
+Redeployment
+
+</h3>
+
+</div>
+
+</section>
+
+
+<!-- SUMMARY -->
+
+<section class="container py-5">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<h2 class="fw-bold mb-4">
+
+What You Learned
+
+</h2>
+
+<ul class="fs-5">
+
+<li>Why Deployment Matters</li>
+
+<li>Model Serving</li>
+
+<li>Batch vs Real-Time Predictions</li>
+
+<li>Docker Containers</li>
+
+<li>Kubernetes Clusters</li>
+
+<li>Production Infrastructure</li>
+
+<li>Monitoring</li>
+
+<li>Data Drift Detection</li>
+
+<li>Concept Drift Detection</li>
+
+<li>Complete Industry Workflow</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</section>
+<!-- ===================================== -->
+<!-- PART 4 -->
+<!-- ENTERPRISE MLOPS -->
+<!-- ===================================== -->
+
+<section class="py-5 bg-dark text-white">
+
+<div class="container text-center">
+
+<span class="badge bg-warning text-dark fs-6 px-4 py-2">
+PART 4
+</span>
+
+<h1 class="display-3 fw-bold mt-4">
+Enterprise MLOps Ecosystem
+</h1>
+
+<p class="lead mt-4">
+
+Learn how modern organizations build automated machine learning platforms using MLflow, DVC, Kubeflow, Airflow, SageMaker, Azure ML, Vertex AI and Feature Stores.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- INTRO -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+From Student Project to Enterprise System
+</h2>
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<p class="fs-5">
+
+Most beginners start with a dataset and a notebook.
+
+A company starts with millions of records arriving every day from websites, mobile apps, sensors, payment systems, ERP platforms and cloud services.
+
+</p>
+
+<p class="fs-5">
+
+The challenge is not training a model.
+
+The challenge is creating a system that can automatically collect data, validate it, retrain models, deploy models, monitor performance and scale to millions of users.
+
+</p>
+
+<p class="fs-5">
+
+This is where enterprise MLOps platforms become essential.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ECOSYSTEM -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-5">
+Enterprise MLOps Ecosystem
+</h2>
+
+<div class="bg-primary text-white p-5 rounded-4 text-center">
+
+<h3>
+
+Data Sources
+
+<br>⬇<br>
+
+Data Lake
+
+<br>⬇<br>
+
+Data Validation
+
+<br>⬇<br>
+
+Feature Store
+
+<br>⬇<br>
+
+Training Pipeline
+
+<br>⬇<br>
+
+Experiment Tracking
+
+<br>⬇<br>
+
+Model Registry
+
+<br>⬇<br>
+
+Deployment
+
+<br>⬇<br>
+
+Monitoring
+
+<br>⬇<br>
+
+Retraining
+
+</h3>
+
+</div>
+
+</section>
+
+<!-- DVC -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+What is DVC?
+</h2>
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<h4>Data Version Control</h4>
+
+<p class="fs-5">
+
+Git tracks code.
+
+DVC tracks datasets.
+
+</p>
+
+<p class="fs-5">
+
+Imagine your team has:
+
+</p>
+
+<ul class="fs-5">
+
+<li>Dataset Version 1 (January)</li>
+<li>Dataset Version 2 (March)</li>
+<li>Dataset Version 3 (June)</li>
+
+</ul>
+
+<p class="fs-5">
+
+Without DVC it becomes difficult to identify which dataset produced which model.
+
+DVC creates a complete history of data evolution.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURE STORE -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+Feature Stores
+</h2>
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<p class="fs-5">
+
+A Feature Store is a centralized location where machine learning features are stored, reused and shared across teams.
+
+</p>
+
+<p class="fs-5">
+
+Example:
+
+A banking company may create:
+
+</p>
+
+<ul class="fs-5">
+
+<li>Customer Age</li>
+<li>Average Monthly Balance</li>
+<li>Loan Repayment Score</li>
+<li>Transaction Frequency</li>
+
+</ul>
+
+<p class="fs-5">
+
+Instead of rebuilding these features for every project, they are stored once and reused everywhere.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MLFLOW -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+MLflow
+</h2>
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<p class="fs-5">
+
+MLflow is one of the most popular MLOps tools.
+
+Think of MLflow as the control center for Machine Learning experiments.
+
+</p>
+
+<h4 class="mt-4">
+MLflow Handles:
+</h4>
+
+<ul class="fs-5">
+
+<li>Experiment Tracking</li>
+<li>Model Versioning</li>
+<li>Model Registry</li>
+<li>Deployment Management</li>
+
+</ul>
+
+<p class="fs-5">
+
+If a Data Scientist trains 500 models, MLflow keeps track of every experiment automatically.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- AIRFLOW -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+Apache Airflow
+</h2>
+
+<div class="alert alert-info p-5">
+
+<p class="fs-5">
+
+Airflow is a workflow orchestration tool.
+
+It schedules and automates tasks.
+
+</p>
+
+<h4>
+
+Example Daily Workflow
+
+</h4>
+
+Website Data Collection
+
+⬇
+
+Data Cleaning
+
+⬇
+
+Feature Engineering
+
+⬇
+
+Model Training
+
+⬇
+
+Report Generation
+
+⬇
+
+Email Results
+
+</div>
+
+</section>
+
+<!-- KUBEFLOW -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+Kubeflow
+</h2>
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<p class="fs-5">
+
+Kubeflow is a machine learning platform built on Kubernetes.
+
+</p>
+
+<p class="fs-5">
+
+It automates:
+
+</p>
+
+<ul class="fs-5">
+
+<li>Training Pipelines</li>
+<li>Hyperparameter Tuning</li>
+<li>Deployment</li>
+<li>Monitoring</li>
+<li>Retraining</li>
+
+</ul>
+
+<p class="fs-5">
+
+Think of Kubeflow as Airflow + Kubernetes + Machine Learning combined together.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CLOUD PLATFORMS -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-5">
+Cloud MLOps Platforms
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card h-100 shadow">
+
+<div class="card-body">
+
+<h3>AWS SageMaker</h3>
+
+<p>
+
+Amazon's complete MLOps platform.
+
+Supports training, deployment, monitoring and AutoML.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card h-100 shadow">
+
+<div class="card-body">
+
+<h3>Azure ML</h3>
+
+<p>
+
+Microsoft's enterprise machine learning platform with MLOps integration.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card h-100 shadow">
+
+<div class="card-body">
+
+<h3>Google Vertex AI</h3>
+
+<p>
+
+Google's unified platform for data science and MLOps.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MLOPS LEVELS -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-5">
+MLOps Levels
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="card shadow border-danger border-3">
+
+<div class="card-body">
+
+<h3>Level 0</h3>
+
+<p>
+
+Manual Process
+
+</p>
+
+<ul>
+
+<li>Manual Training</li>
+<li>Manual Deployment</li>
+<li>No Automation</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow border-warning border-3">
+
+<div class="card-body">
+
+<h3>Level 1</h3>
+
+<p>
+
+Partial Automation
+
+</p>
+
+<ul>
+
+<li>Automated Training</li>
+<li>Basic Pipelines</li>
+<li>Some Monitoring</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="card shadow border-success border-3">
+
+<div class="card-body">
+
+<h3>Level 2</h3>
+
+<p>
+
+Full Automation
+
+</p>
+
+<ul>
+
+<li>Continuous Training</li>
+<li>Continuous Deployment</li>
+<li>Continuous Monitoring</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DEVOPS VS DATAOPS VS MLOPS -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-5">
+DevOps vs DataOps vs MLOps
+</h2>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>DevOps</th>
+<th>DataOps</th>
+<th>MLOps</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td>Software Applications</td>
+
+<td>Data Pipelines</td>
+
+<td>ML Models</td>
+
+</tr>
+
+<tr>
+
+<td>Code Focused</td>
+
+<td>Data Focused</td>
+
+<td>Data + Code + Models</td>
+
+</tr>
+
+<tr>
+
+<td>CI/CD</td>
+
+<td>Data Quality</td>
+
+<td>CI/CD/CT</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<!-- ENTERPRISE ARCHITECTURE -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-5">
+FAANG-Level MLOps Architecture
+</h2>
+
+<div class="bg-dark text-white p-5 rounded-4 text-center">
+
+<h3>
+
+Users
+
+<br>⬇<br>
+
+Web Apps / Mobile Apps
+
+<br>⬇<br>
+
+API Gateway
+
+<br>⬇<br>
+
+Load Balancer
+
+<br>⬇<br>
+
+Kubernetes Cluster
+
+<br>⬇<br>
+
+Model Serving Layer
+
+<br>⬇<br>
+
+Feature Store
+
+<br>⬇<br>
+
+Model Registry
+
+<br>⬇<br>
+
+Monitoring System
+
+<br>⬇<br>
+
+Automated Retraining Pipeline
+
+</h3>
+
+</div>
+
+</section>
+
+<!-- CASE STUDY -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+Case Study: Netflix Recommendation System
+</h2>
+
+<div class="card shadow border-0">
+
+<div class="card-body p-5">
+
+<p class="fs-5">
+
+Netflix collects billions of user interactions.
+
+</p>
+
+<ul class="fs-5">
+
+<li>Movies Watched</li>
+<li>Watch Duration</li>
+<li>Ratings</li>
+<li>Search History</li>
+
+</ul>
+
+<p class="fs-5">
+
+These data streams continuously update recommendation models.
+
+MLOps pipelines monitor performance and retrain models whenever recommendation quality decreases.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INTERVIEW QUESTIONS -->
+
+<section class="container py-5">
+
+<h2 class="display-4 fw-bold mb-4">
+Interview Questions
+</h2>
+
+<div class="card shadow-lg border-0">
+
+<div class="card-body p-5">
+
+<ol class="fs-5">
+
+<li>What is MLOps?</li>
+
+<li>Why do we need MLOps?</li>
+
+<li>Difference between DevOps and MLOps?</li>
+
+<li>What is Data Versioning?</li>
+
+<li>What is DVC?</li>
+
+<li>What is MLflow?</li>
+
+<li>What is Kubeflow?</li>
+
+<li>What is a Feature Store?</li>
+
+<li>Explain Continuous Training.</li>
+
+<li>Explain MLOps Levels 0, 1 and 2.</li>
+
+</ol>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL SUMMARY -->
+
+<section class="container py-5">
+
+<div class="card shadow-lg border-0 bg-success text-white">
+
+<div class="card-body p-5 text-center">
+
+<h1>
+🎯 MLOps Masterclass Completed
+</h1>
+
+<p class="fs-4 mt-4">
+
+You now understand the complete Machine Learning lifecycle from data collection to enterprise-scale deployment, monitoring and automated retraining.
+
+</p>
+
+<h4 class="mt-4">
+
+Data → Features → Training → Tracking → Registry → Deployment → Monitoring → Retraining
+
+</h4>
+
+</div>
+
+</div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
